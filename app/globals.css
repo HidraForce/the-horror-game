@@ -1,26 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap');
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --blood: #8B0000;
+  --blood-bright: #CC0000;
+  --void: #050505;
+  --dark: #0A0A0A;
+  --darker: #111111;
+  --ash: #1A1A1A;
+  --fog: #2A2A2A;
+  --bone: #E8E0D0;
+  --pale: #C8BFA8;
+  --rust: #5C1A1A;
+  --glow: rgba(139,0,0,0.4);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--void);
+  color: var(--bone);
+  font-family: 'EB Garamond', Georgia, serif;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--blood); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--blood-bright); }
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* Keyframes */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  2% { opacity: 0.8; }
+  4% { opacity: 1; }
+  8% { opacity: 0.6; }
+  9% { opacity: 1; }
+  50% { opacity: 0.95; }
+  55% { opacity: 0.7; }
+  56% { opacity: 1; }
+}
+
+@keyframes bloodDrip {
+  0% { transform: translateY(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0.3; }
+}
+
+@keyframes pulseBlood {
+  0%, 100% { box-shadow: 0 0 10px var(--glow), 0 0 20px var(--glow); }
+  50% { box-shadow: 0 0 25px var(--glow), 0 0 50px rgba(139,0,0,0.2); }
+}
+
+@keyframes glitchText {
+  0%, 100% { text-shadow: 2px 0 var(--blood), -2px 0 #003300; clip-path: none; }
+  10% { text-shadow: -2px 0 var(--blood), 2px 0 #003300; }
+  20% { text-shadow: 2px 2px var(--blood), -2px -2px #003300; }
+  30% { text-shadow: 0 0 0 transparent; }
+  40% { text-shadow: -3px 0 var(--blood-bright), 3px 0 #001100; }
+  50% { text-shadow: 2px 0 var(--blood), -2px 0 #003300; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1.0); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scanline {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+.font-horror { font-family: 'Creepster', cursive; }
+.font-body { font-family: 'EB Garamond', Georgia, serif; }
+.font-mono { font-family: 'Courier Prime', monospace; }
+
+.text-flicker { animation: flicker 8s infinite; }
+.text-glitch { animation: glitchText 6s infinite; }
+.animate-breathe { animation: breathe 6s ease-in-out infinite; }
+.animate-fadeInUp { animation: fadeInUp 0.8s ease forwards; }
+.animate-fadeInLeft { animation: fadeInLeft 0.8s ease forwards; }
+.animate-fadeInRight { animation: fadeInRight 0.8s ease forwards; }
+.animate-pulse-blood { animation: pulseBlood 2s ease-in-out infinite; }
+
+.blood-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blood), var(--blood-bright), var(--blood), transparent);
+}
+
+.section-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
