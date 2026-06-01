@@ -12,7 +12,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const links = ['Lorem', 'Ipsum', 'Dolor', 'Amet'];
+  const links = ['Sobre', 'Galeria', 'Leis', 'Contato'];
 
   return (
     <nav
@@ -39,9 +39,9 @@ export default function Navbar() {
           </div>
           <span
             className="font-horror text-2xl tracking-widest text-flicker"
-            style={{ color: '#CC0000', letterSpacing: '0.15em' }}
+            style={{ color: '#CC0000', letterSpacing: '0.12em' }}
           >
-            Lorem Ipsum
+            OYASUMI
           </span>
         </div>
 

@@ -1,15 +1,16 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 
-// Placeholder gallery items — USER: substitua por Image do Next.js com suas imagens reais
+// Use actual images from public/images
 const galleryItems = [
-  { id: 1, label: 'Lorem Ipsum I', size: 'large' },
-  { id: 2, label: 'Dolor Sit II', size: 'small' },
-  { id: 3, label: 'Amet III', size: 'small' },
-  { id: 4, label: 'Consectetur IV', size: 'small' },
-  { id: 5, label: 'Adipiscing V', size: 'small' },
-  { id: 6, label: 'Elit VI', size: 'large' },
+  { id: 1, label: 'Cena 1', size: 'large', src: '/images/oyasumi-gallery-horror-1.webp' },
+  { id: 2, label: 'Cena 2', size: 'small', src: '/images/oyasumi-gallery-horror-2.webp' },
+  { id: 3, label: 'Cena 3', size: 'small', src: '/images/oyasumi-gallery-horror-3.webp' },
+  { id: 4, label: 'Cena 4', size: 'small', src: '/images/oyasumi-gallery-horror-4.webp' },
+  { id: 5, label: 'Cena 5', size: 'small', src: '/images/oyasumi-gallery-horror-5.webp' },
+  { id: 6, label: 'Cena 6', size: 'large', src: '/images/oyasumi-gallery-horror-6.webp' },
 ];
 
 export default function Gallery() {
@@ -33,8 +34,8 @@ export default function Gallery() {
   return (
     <section
       ref={sectionRef}
-      id="dolor"
-      className="relative py-32 overflow-hidden flex justify-center"
+      id="galeria"
+      className="relative top-8 py-32 overflow-hidden flex justify-center"
       style={{ background: 'var(--void)' }}
     >
       {/* Top border decoration */}
@@ -55,10 +56,10 @@ export default function Gallery() {
             — Galeria —
           </p>
           <h2 className="font-horror text-6xl md:text-7xl" style={{ color: '#E8E0D0', letterSpacing: '0.06em' }}>
-            Ipsum Dolor
+            Galeria OYASUMI
           </h2>
           <p className="font-body text-lg italic mt-4" style={{ color: 'rgba(200,191,168,0.6)' }}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit
+            Vislumbres da atmosfera, do som e da arte que compõem a experiência de terror da OYASUMI.
           </p>
           <div className="blood-line mt-6 mx-auto max-w-xs" />
         </div>
@@ -77,24 +78,9 @@ export default function Gallery() {
               }}
               onClick={() => setSelected(item.id)}
             >
-              {/* IMAGE PLACEHOLDER — USER: substitua por:
-                  <Image src={item.src} alt={item.label} fill className="object-cover" />
-              */}
-              <div
-                className="w-full h-full transition-transform duration-500 group-hover:scale-105"
-                style={{
-                  background: `linear-gradient(${135 + i * 20}deg, rgba(${10 + i * 5},${i * 3},${i * 3},0.9), rgba(5,0,0,0.95))`,
-                  minHeight: '200px',
-                }}
-              >
-                <div className="w-full h-full flex flex-col items-center justify-center">
-                  <div className="font-mono text-xs tracking-widest text-center px-4" style={{ color: 'rgba(139,0,0,0.35)' }}>
-                    [ SUA IMAGEM AQUI ]
-                  </div>
-                  <div className="font-mono text-xs mt-2" style={{ color: 'rgba(139,0,0,0.2)' }}>
-                    {item.size === 'large' ? '800×1000px' : '600×600px'}
-                  </div>
-                </div>
+              <div className="w-full h-full transition-transform duration-500 group-hover:scale-105 relative" style={{ minHeight: '200px' }}>
+                <Image src={item.src} alt={item.label} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" style={{ objectFit: 'cover' }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
               </div>
 
               {/* Hover overlay */}

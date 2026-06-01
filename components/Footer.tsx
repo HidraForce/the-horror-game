@@ -2,17 +2,9 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-const termsText = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+const termsText = `1. Lei da Liderança\n\n“É melhor ser o primeiro do que ser o melhor.”\n\nNos games: quem cria ou populariza um gênero ganha vantagem enorme.\n\n2. Lei da Categoria\n\n“Se não puder ser o primeiro, crie uma categoria.”\n\nNos games: muitos estúdios vencem criando subgêneros como o soulslike.\n\n3. Lei da Mente\n\n“É melhor ser o primeiro na mente.”\n\nNos games: o jogo mais lembrado nem sempre é o melhor tecnicamente.\n\n4. Lei da Percepção\n\n“Marketing é percepção.”\n\nNos games: hype, comunidade, identidade e sensação social vendem mais do que gráficos.\n\n5. Lei do Foco\n\n“Uma marca deve possuir uma palavra.”\n\nNos games: grandes franquias dominam uma ideia clara.\n\n6. Lei da Exclusividade\n\n“Duas marcas não dominam a mesma ideia.”\n\nNos games: copiar uma marca estabelecida costuma falhar.\n\n7. Lei da Escada\n\n“Cada posição exige estratégia.”\n\nNos games: líderes mantêm comunidade; indies se especializam.\n\n8. Lei da Dualidade\n\n“Mercados viram disputa entre dois.”\n\nNos games: consoles e gêneros acabam sendo duelos entre poucas opções.\n\n9. Lei do Oposto\n\n“O desafiante precisa ser diferente.”\n\nNos games: a alternativa vence quando não tenta ser igual.\n\n10. Lei da Divisão\n\n“Os gêneros se dividem.”\n\nNos games: RPGs geram JRPG, soulslike, roguelike e MMORPG.`;
 
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.`;
-
-const privacyText = `Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt neque porro quisquam est qui dolorem.
-
-Ipsum quia dolor sit amet consectetur adipisci velit sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem ut enim ad minima veniam.
-
-Quis nostrum exercitationem ullam corporis suscipit laboriosam nisi ut aliquid ex ea commodi consequatur quis autem vel eum iure reprehenderit.`;
+const privacyText = `11. Lei da Perspectiva\n\n“Resultados aparecem no longo prazo.”\n\nNos games: reputação e comunidade duram mais do que lançamentos instantâneos.\n\n12. Lei da Extensão de Linha\n\n“Expandir demais enfraquece.”\n\nNos games: franquias perdem identidade ao tentar agradar todos.\n\n13. Lei do Sacrifício\n\n“É preciso abrir mão.”\n\nNos games: foco profundo é mais forte que tentar ser tudo.\n\n14. Lei dos Atributos\n\n“Existe um atributo oposto.”\n\nNos games: se um título é hardcore, outro domina a acessibilidade.\n\n15. Lei da Sinceridade\n\n“Assumir defeitos gera confiança.”\n\nNos games: transparência fortalece comunidade.\n\n16. Lei da Singularidade\n\n“Uma ação muda tudo.”\n\nNos games: uma ideia simples pode transformar um jogo inteiro.\n\n17. Lei da Imprevisibilidade\n\n“Ninguém prevê totalmente o mercado.”\n\nNos games: hits inesperados surgem enquanto grandes apostas podem falhar.\n\n18. Lei do Sucesso\n\n“O sucesso gera arrogância.”\n\nNos games: sucesso sem feedback leva a lançamentos problemáticos.\n\n19. Lei do Fracasso\n\n“Fracassos devem ser aceitos.”\n\nNos games: muitas IPs se recuperam após erros graves.\n\n20. Lei do Sensacionalismo\n\n“Hype não é sucesso.”\n\nNos games: trailers podem enganar; o produto precisa entregar.\n\n21. Lei da Aceleração\n\n“Tendências duram; modismos morrem.”\n\nNos games: serviço e crossplay são tendências; clones virais são modismos.\n\n22. Lei dos Recursos\n\n“Boas ideias precisam de investimento.”\n\nNos games: infraestrutura, marketing, suporte e comunidade são parte essencial do sucesso.`;
 
 export default function Footer() {
   const [activeTab, setActiveTab] = useState<'terms' | 'privacy'>('terms');
@@ -47,7 +39,7 @@ export default function Footer() {
               — Legal —
             </p>
             <h2 className="font-horror text-5xl md:text-6xl mb-4" style={{ color: '#E8E0D0', letterSpacing: '0.06em' }}>
-              Amet Consect.
+              OYASUMI
             </h2>
             <div className="blood-line mx-auto max-w-xs" />
           </div>
@@ -120,12 +112,15 @@ export default function Footer() {
         <div className="max-w-7xl mx-auto flex flex-col items-center justify-center gap-6">
           <div className="flex items-center gap-3">
             <span className="font-horror text-xl text-flicker" style={{ color: '#8B0000' }}>
-              Lorem Ipsum
+              OYASUMI
+            </span>
+            <span className="font-mono text-xs tracking-widest uppercase" style={{ color: 'rgba(200,191,168,0.25)' }}>
+              OD
             </span>
           </div>
 
           <p className="font-mono text-xs tracking-widest" style={{ color: 'rgba(200,191,168,0.25)' }}>
-            © {new Date().getFullYear()} Lorem Ipsum Studios. Todos os direitos reservados.
+            © {new Date().getFullYear()} OYASUMI. Todos os direitos reservados.
           </p>
 
           <div className="flex gap-6 ">
