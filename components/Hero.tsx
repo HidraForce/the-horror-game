@@ -11,6 +11,7 @@ export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     setMounted(true);
   }, []);
 
@@ -239,15 +240,27 @@ export default function Hero() {
             className="relative w-full max-w-3xl mx-auto border border-red-900 shadow-[0_0_80px_rgba(204,0,0,0.7)]"
             style={{ aspectRatio: '16/9', overflow: 'hidden' }}
           >
-            <Image
-              src="/images/oyasumi-hero-banner.webp"
-              alt={jumpscareLabel === 'play' ? 'Jumpscare do jogo' : 'Jumpscare do trailer'}
-              fill
-              sizes="(max-width: 768px) 100vw, 768px"
-              style={{ objectFit: 'cover' }}
-            />
+            {jumpscareLabel === 'trailer' ? (
+              <iframe
+                width="100%"
+                height="100%"
+                src="https://www.youtube.com/embed/eHCqxLtwy5g"
+                title="OYASUMI Trailer"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                style={{ border: 'none' }}
+              />
+            ) : (
+              <Image
+                src="/images/oyasumi-hero-banner.webp"
+                alt="Jumpscare do jogo"
+                fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                style={{ objectFit: 'cover' }}
+              />
+            )}
             <div
-              className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/90"
+              className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-black/90"
             />
             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-center px-4">
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-red-200 mb-3">
