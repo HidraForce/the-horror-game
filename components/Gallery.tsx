@@ -132,30 +132,49 @@ export default function Gallery() {
       </div>
 
       {/* Lightbox */}
-      {selected !== null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center"
-          style={{ background: 'rgba(0,0,0,0.9)', backdropFilter: 'blur(8px)' }}
-          onClick={() => setSelected(null)}
-        >
+      {selected !== null && (() => {
+        const selectedItem = galleryItems.find((item) => item.id === selected);
+        return (
           <div
-            className="relative max-w-3xl w-full mx-6 aspect-video flex items-center justify-center"
-            style={{ border: '1px solid rgba(139,0,0,0.3)' }}
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center p-6"
+            style={{ background: 'rgba(0,0,0,0.95)', backdropFilter: 'blur(8px)' }}
+            onClick={() => setSelected(null)}
           >
-            <div className="font-mono text-sm tracking-widest" style={{ color: 'rgba(139,0,0,0.4)' }}>
-              [ IMAGEM {selected} ]
-            </div>
-            <button
-              className="absolute top-4 right-4 font-mono text-sm"
-              style={{ color: '#8B0000' }}
-              onClick={() => setSelected(null)}
+            <div
+              className="relative w-full max-w-4xl"
+              style={{ border: '1px solid rgba(139,0,0,0.3)' }}
+              onClick={(e) => e.stopPropagation()}
             >
-              ✕ FECHAR
-            </button>
+              <div className="relative w-full" style={{ aspectRatio: '16/9', overflow: 'hidden' }}>
+                {selectedItem && (
+                  <Image
+                    src={selectedItem.src}
+                    alt={selectedItem.label}
+                    fill
+                    sizes="100vw"
+                    style={{ objectFit: 'cover' }}
+                    priority
+                  />
+                )}
+              </div>
+              {selectedItem && (
+                <div className="bg-black/70 px-6 py-4">
+                  <p className="font-horror text-xl" style={{ color: '#E8E0D0' }}>
+                    {selectedItem.label}
+                  </p>
+                </div>
+              )}
+              <button
+                className="absolute top-4 right-4 font-mono text-sm px-4 py-2 bg-black/70 border border-red-900"
+                style={{ color: '#8B0000' }}
+                onClick={() => setSelected(null)}
+              >
+                ✕ FECHAR
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </section>
   );
 }
